@@ -1,7 +1,8 @@
 name: Pack Map
 
 on:
-  push:
+  schedule:
+    - cron: "0 4 * * 6"
   workflow_dispatch:
 
 permissions:
@@ -13,19 +14,43 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Check for new commits
+        id: commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last_tag="$(gh release view --json tagName -q .tagName 2>/dev/null || true)"
+          if [ -z "$last_tag" ] || ! git rev-parse -q --verify "refs/tags/${last_tag}" > /dev/null; then
+            echo "No previous release tag found, proceeding."
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$(git log -1 --format=%H "${last_tag}..HEAD")" ]; then
+            echo "New commits since ${last_tag}."
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No new commits since ${last_tag}, skipping release."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Set up Python
+        if: steps.commits.outputs.changed == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.14"
 
       - name: Install map-packer
-        run: pip install map-packer
+        if: steps.commits.outputs.changed == 'true'
+        run: pip install map-packer==0.1.2
 
       - name: Pack map
+        if: steps.commits.outputs.changed == 'true'
         run: mmp pack
 
       - name: Resolve archive
+        if: steps.commits.outputs.changed == 'true'
         id: archive
         run: |
           archive="$(ls -t dist/* | head -n 1)"
@@ -37,15 +62,18 @@ jobs:
             *.*) stem="${base%.*}" ;;
             *) stem="$base" ;;
           esac
+          version="$(printf '%s' "$stem" | grep -oE '[0-9]{8}-[0-9a-f]{6}$' || true)"
           echo "path=$archive" >> "$GITHUB_OUTPUT"
           echo "name=$stem" >> "$GITHUB_OUTPUT"
-          echo "tag=$(echo "$stem" | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+          echo "tag=${version:-$(echo "$stem" | tr ' ' '-')}" >> "$GITHUB_OUTPUT"
+          echo "title=${version:-$stem}" >> "$GITHUB_OUTPUT"
 
       - name: Publish release
+        if: steps.commits.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${{ steps.archive.outputs.tag }}" \
             "${{ steps.archive.outputs.path }}" \
-            --title "${{ steps.archive.outputs.name }}" \
+            --title "${{ steps.archive.outputs.title }}" \
             --notes "$(git log -1 --pretty=%B)"

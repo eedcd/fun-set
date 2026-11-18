@@ -1,0 +1,1 @@
+$execute if data storage main:data {admin_list:[$(UUID)]} run tag @s add main.admin_verified run tag @s add main.admin_verified

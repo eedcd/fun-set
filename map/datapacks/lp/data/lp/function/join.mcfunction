@@ -1,9 +1,6 @@
 playsound minecraft:entity.experience_orb.pickup ui @s ~ ~ ~ 1 1 1
-attribute @s minecraft:movement_speed base reset
-attribute @s minecraft:jump_strength base reset
-attribute @s minecraft:safe_fall_distance base reset
+function common:reset_self
 attribute @s minecraft:attack_damage base set 0
-effect clear @s
 
 execute if entity @s[team=!main.spectator] run team join lp.none @s
 

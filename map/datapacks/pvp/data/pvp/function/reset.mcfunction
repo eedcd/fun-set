@@ -1,1 +1,19 @@
-execute in pvp:game positioned 0 0 0 run function pvp:sub/reset
+scoreboard objectives remove pvp.game
+
+function pvp:init
+
+scoreboard players set friendly_fire pvp.game 0
+scoreboard players set saturation pvp.game 0
+scoreboard players set glow pvp.game 0
+
+forceload add -465 56 -455 68
+setblock -465 147 68 minecraft:oak_wall_sign[facing=north]{id:"minecraft:sign",allow_op_features:1b,front_text:{color:"black",has_glowing_text:0b,messages:[[{color:"white",text:"发光效果"}],[{color:"red",text:"已关闭",bold:1b,click_event:{action:"run_command",command:"/function pvp:settings/glow/toggle"}}],"",""]},back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]}} replace
+setblock -462 147 68 minecraft:oak_wall_sign[facing=north]{id:"minecraft:sign",allow_op_features:1b,front_text:{color:"black",has_glowing_text:0b,messages:[[{color:"white",text:"饱和效果"}],[{color:"red",text:"已关闭",bold:1b,click_event:{action:"run_command",command:"/function pvp:settings/saturation/toggle"}}],"",""]},back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]}} replace
+setblock -459 147 68 minecraft:oak_wall_sign[facing=north]{id:"minecraft:sign",allow_op_features:1b,front_text:{color:"black",has_glowing_text:0b,messages:[[{color:"white",text:"友军伤害"}],[{color:"red",text:"已关闭",bold:1b,click_event:{action:"run_command",command:"/function pvp:settings/friendly_fire/toggle"}}],"",""]},back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]}} replace
+setblock -455 147 56 minecraft:oak_wall_sign[facing=west]{id:"minecraft:sign",allow_op_features:1b,front_text:{color:"black",has_glowing_text:0b,messages:[[{color:"red",text:"红队",bold:1b,click_event:{action:"run_command",command:"/function pvp:team/red"}}],[{color:"gray",text:"点击加入"}],"",""]},back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]}} replace
+setblock -455 147 59 minecraft:oak_wall_sign[facing=west]{id:"minecraft:sign",allow_op_features:1b,front_text:{color:"black",has_glowing_text:0b,messages:[[{color:"yellow",text:"黄队",bold:1b,click_event:{action:"run_command",command:"/function pvp:team/yellow"}}],[{color:"gray",text:"点击加入"}],"",""]},back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]}} replace
+setblock -455 147 60 minecraft:oak_wall_sign[facing=west]{id:"minecraft:sign",allow_op_features:1b,front_text:{color:"black",has_glowing_text:0b,messages:[[{color:"red",text:"退出",bold:1b,click_event:{action:"run_command",command:"/function pvp:team/none"}}],[{color:"gray",text:"点击退出"}],"",""]},back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]}} replace
+setblock -455 147 61 minecraft:oak_wall_sign[facing=west]{id:"minecraft:sign",allow_op_features:1b,front_text:{color:"black",has_glowing_text:0b,messages:[[{color:"red",text:"退出",bold:1b,click_event:{action:"run_command",command:"/function pvp:team/none"}}],[{color:"gray",text:"点击退出"}],"",""]},back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]}} replace
+setblock -455 147 62 minecraft:oak_wall_sign[facing=west]{id:"minecraft:sign",allow_op_features:1b,front_text:{color:"black",has_glowing_text:0b,messages:[[{color:"blue",text:"蓝队",bold:1b,click_event:{action:"run_command",command:"/function pvp:team/blue"}}],[{color:"gray",text:"点击加入"}],"",""]},back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]}} replace
+setblock -455 147 65 minecraft:oak_wall_sign[facing=west]{id:"minecraft:sign",allow_op_features:1b,front_text:{color:"black",has_glowing_text:0b,messages:[[{color:"green",text:"绿队",bold:1b,click_event:{action:"run_command",command:"/function pvp:team/green"}}],[{color:"gray",text:"点击加入"}],"",""]},back_text:{color:"black",has_glowing_text:0b,messages:["","","",""]}} replace
+forceload remove -465 56 -455 68

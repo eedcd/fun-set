@@ -1,6 +1,6 @@
 {
-    "version": "0.0.2",
-    "name": "Fun Set",
+    "game_version": "26.3",
+    "name": "map",
     "data": {
         "sync": {
             "optimize": true,

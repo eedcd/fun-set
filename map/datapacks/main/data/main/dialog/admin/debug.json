@@ -1,0 +1,46 @@
+{
+    "type": "minecraft:multi_action",
+    "title": {
+        "text": "开发调试",
+        "color": "gold",
+        "bold": true
+    },
+    "columns": 2,
+    "after_action": "close",
+    "pause": false,
+    "can_close_with_escape": true,
+    "actions": [
+        {
+            "label": {
+                "text": "清除掉落物"
+            },
+            "tooltip": {
+                "text": "/kill @e[type=minecraft:item]",
+                "color": "gray"
+            },
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "/trigger main.admin set 2"
+            }
+        },
+        {
+            "label": {
+                "text": "重置"
+            },
+            "tooltip": {
+                "text": "/function main:reset",
+                "color": "gray"
+            },
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "/trigger main.admin set 3"
+            }
+        }
+    ],
+    "exit_action": {
+        "label": {
+            "text": "关闭"
+        },
+        "width": 100
+    }
+}

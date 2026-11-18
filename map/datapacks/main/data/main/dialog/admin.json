@@ -1,0 +1,30 @@
+{
+    "type": "minecraft:multi_action",
+    "title": {
+        "text": "管理员菜单",
+        "color": "aqua",
+        "bold": true
+    },
+    "columns": 2,
+    "after_action": "none",
+    "pause": false,
+    "can_close_with_escape": true,
+    "actions": [
+        {
+            "label": {
+                "text": "开发调试"
+            },
+            "width": 200,
+            "action": {
+                "type": "minecraft:show_dialog",
+                "dialog": "main:admin/debug"
+            }
+        }
+    ],
+    "exit_action": {
+        "label": {
+            "text": "关闭"
+        },
+        "width": 100
+    }
+}

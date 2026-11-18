@@ -13,13 +13,13 @@ summon minecraft:mannequin 34 102 0 {CustomName:"幸运之柱",CustomNameVisible
 
 summon minecraft:interaction 34 102 0 {width:0.61,height:1.81,response:true,Tags:["lobby.lp"]}
 
-summon minecraft:mannequin 34 102 -8 {CustomName:"自定义PVP",CustomNameVisible:1b,NoGravity:1b,Invulnerable:1b,hide_description:1b,profile:{id:[I;-571182616,-926920075,-1100529881,-1280400212],properties:[{name:"textures",value:"e3RleHR1cmVzOntTS0lOOnt1cmw6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjM2NTc1ZTAzMTc5NGJhMjRlZjUzMzFmMmJjNmIxMjVlNDllNjgyNjlkOWFmNGI3NDM4MTJhY2QxNDEwMzY2OCJ9fX0="}]},hidden_layers:["cape"],immovable:1b}
+summon minecraft:mannequin 34 102 -8 {CustomName:"自定义PVP(开发中)",CustomNameVisible:1b,NoGravity:1b,Invulnerable:1b,hide_description:1b,profile:{id:[I;-571182616,-926920075,-1100529881,-1280400212],properties:[{name:"textures",value:"e3RleHR1cmVzOntTS0lOOnt1cmw6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjM2NTc1ZTAzMTc5NGJhMjRlZjUzMzFmMmJjNmIxMjVlNDllNjgyNjlkOWFmNGI3NDM4MTJhY2QxNDEwMzY2OCJ9fX0="}]},hidden_layers:["cape"],immovable:1b}
 
 summon minecraft:interaction 34 102 -8 {width:0.61,height:1.81,response:true,Tags:["lobby.pvp"]}
 
-team add lobby {"text":"大厅","color":"gray"}
-team modify lobby friendlyFire false
-team modify lobby prefix [{"text":"大厅 ","color":"gray"},{"text":"| ","color":"dark_gray"}]
+team add main.lobby {"text":"大厅","color":"gray"}
+team modify main.lobby friendlyFire false
+team modify main.lobby prefix [{"text":"大厅 ","color":"gray"},{"text":"| ","color":"dark_gray"}]
 
 # 关于与管理
 summon minecraft:mannequin -1 92 -5 {profile:{id:[I;649607007,1444563473,-1119242704,-375322609],name:"wzggok",properties:[{name:"textures",signature:"HPRkBIznT3+esiPJPcMAmDTYwtJmzorqm44aMy4Av2SSQf7yyxsP/DuEJN9EaV5l724/t0vCSf9JGA9Xts5n4nMh1ot3ILK8jvVbEaeJ4Qy5baXQ2RvJAqSabBfm/VzXXx2KHB2SLe/kuvkWDXC3u9WgVEOMON1h1kSchIkx1twjSGR4OsPKwnrsF4GERrcKpB5WQrt5A6rH5LDNYGkIQ2x+vsSfmkpiFrBecl2Pbv8xr7hrN7NEm59QcelzjUOsbTUzzpTUSYOMd7DJ5SKosKFHOaYPIuamqRL1qSOuzqpAzG2ffPKIGVTL4C1oPsoQ27nITYYQ/18PpYVhc/+QrfcXmz2+bsFIoZsBRd6jUOUqLrxUERSu/qpaZyGplPXm8A17xrbXJLXWG3I3GionSTnBrqbpJ46kP26TkC/cPH1TL3jVY2vPUrYdNV4k9QMl3QjjeulQ3R9KNrN9s3Y0+mSUs8oYQOGb4qZG9HKBPlCMyEqWm7VObzlsSANALZJRAjU4Qwbco9mqRVPow0AdaUOrS17mn7TtIST0O4FFE0toXGndPonlzJB+Kr8wm19z0l05frxHQJ1Jp9GJDObb4uUIvytA++yxy6qRGmevsDf5EX10YVQvcCtd35E/IUdKjkC833tzGOyvJQKQ/ThC0VqcIGWb+c2edXGG7IkWzck=",value:"ewogICJ0aW1lc3RhbXAiIDogMTc5MDgxNjQ2ODUwNSwKICAicHJvZmlsZUlkIiA6ICIyNmI4Mzc1ZjU2MWE0YTExYmQ0OWI2MzBlOWExMDgwZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJ3emdnb2siLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTFmZjI0MGVjNDc2OTQ1ZDY5OTRiNzIzNjExYTNmN2IzY2Q1ZWJkOTE5NjdjZGRiMmE4ZDNmZGEyNGI4NjA4IgogICAgfSwKICAgICJDQVBFIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS83YzQxOGRmYmQzNzQxMmE1NWU5ZjE0MjVjOTgwN2E1OTFhZDEwY2Y3MWIxZWRiNTc2YTU4N2JlOTExNGMyNzdmIgogICAgfQogIH0KfQ=="}]},CustomName:[{"text":"主要开发","color":"gray","italic":true},{"text":" - ","color":"dark_gray"},{"text":"wzggok","color":"gold","bold":true,"hover_event":{"action":"show_text","value":{"text":"主要开发","color":"aqua"}},"click_event":{"action":"copy_to_clipboard","value":"wzggok"}}],CustomNameVisible:1b,NoGravity:1b,Invulnerable:1b,hide_description:1b,immovable:1b,Tags:[lobby.about]}
